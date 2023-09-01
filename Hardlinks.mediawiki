@@ -150,10 +150,9 @@ Since hardlink entries must refer to the filename of an entry that occurs earlie
 
 == Problem 4: File bodies ==
 
-There are at least three common approaches to storing the file bodies when dealing with hardlinked files:
-* tar formats store the file body only with the first appearance of a file
+There are at least two common approaches to storing the file bodies when dealing with hardlinked files:
 * old cpio variants store the file body with every appearance
-* new cpio variants store the file body only with the last appearance of a file
+* new cpio variants and tar formats store the file body only with the first appearance of a file
 This is troublesome because libarchive wants users of libarchive to not have to know about such details when writing data to archives.
 
 Currently, libarchive handles this by providing a "link matcher" tool and using a simple convention to inform libarchive clients whether or not to provide a body.
