@@ -1,6 +1,6 @@
 How to provide custom I/O callbacks for libarchive.
 
-== Introduction ==
+## Introduction
 
 Libarchive uses an I/O abstraction that has been carefully designed to
 balance high performance against client simplicity.
@@ -18,7 +18,7 @@ The rest of this article explains how to provide your own
 callback functions and some of the issues you may encounter
 in trying to optimize the I/O handling.
 
-== Read Basics ==
+## Read Basics
 
 To read an archive, you need to provide libarchive with a _read callback_ function.
 The read callback is expected to provide a _block_ of data to libarchive each time it is called.
@@ -57,7 +57,7 @@ If you read the documentation carefully, you will also see references to other c
 * ''skip'' callback.  This is never required but can provide a significant performance improvement in some cases (see below).
 * ''seek'' callback.  This is required for reading some file types but is tricky to implement correctly (see below).
 
-== Optimizing Read Support ==
+## Optimizing Read Support
 
 Libarchive does incur a modest amount of overhead for each block.
 As a result, large blocks are almost always better than smaller ones.
@@ -69,7 +69,7 @@ It can also help to align your buffers to match the operating system's memory ma
 
 You can also provide one or both of the following optional callbacks to help further optimize the I/O handling:
 
-==== Skipping ====
+### Skipping
 
 If provided, the _skip_ callback will be called when libarchive wants to jump ahead in the data stream.
 This is common, for example, when reading tables of contents for archive formats that store a header with each file.
@@ -80,7 +80,7 @@ Unlike the _seek_ function described below, the skip function is allowed to skip
 libarchive's internal machinery will make up the difference by reading and discarding data.
 This can be important when reading from disk or tape where block alignment has to be preserved.
 
-==== Seeking ====
+### Seeking
 
 Libarchive's streaming model is very efficient, especially when a skip callback is provided.
 Since the skip callback can reduce the skip distance to match the hardware block size,
@@ -99,7 +99,7 @@ There are many cases where a seek() system call will not return an error but wil
 (Much of the complexity behind libarchive's implementation of archive_read_open_filename
 involves deciding whether it can provide a seek function or not.)
 
-== Writing ==
+## Writing
 
 The I/O interface used when writing archives is considerably simpler.
 The only requirement is a _write callback_ that libarchive will
