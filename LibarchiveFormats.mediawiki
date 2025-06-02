@@ -18,6 +18,7 @@ The read pipeline automatically recognizes archives processed with any combinati
 Libarchive 3.0 supports multiple filters when writing archives.
 * gzip (read and write, uses zlib)
 * bzip2 (read and write, uses bzlib)
+* zstd (read and write, uses libzstd)
 * compress (read and write, uses an internal implementation)
 * uudecode and base64 (read and write)
 * separate command-line compressors with fixed-signature auto-detection
@@ -35,7 +36,7 @@ Libarchive 3.0 supports multiple filters when writing archives.
 * shar (write only)
 * ar (read and write, including BSD and GNU/SysV variants)
 * [[FormatEmpty|empty]] (read only; in particular, note that no other format will accept an empty file)
-* [[FormatRaw|raw]] (read only)
+* [[FormatRaw|raw]] (read and write)
 * xar (read and write)
 * lha/lzh (read only)
 * rar (read only, original and RAR v5 format)
