@@ -163,6 +163,41 @@ XXX Need to verify which additional libraries are pre-installed on Mac OS and wh
 
 Pay attention to the Caveats section when installing it, as the formula is keg-only.
 
+=== Building for Android ===
+
+Prerequisites:
+* Android Studio
+* Android NDK
+* cmake (ideally installed through Android Studio)
+
+Supported ABIs are:
+* arm64-v8a
+* armeabi-v7a
+* x86_64
+
+The lowest supported API level is 21.
+
+First, make sure that environment variable `ANDROID_NDK` points to installation directory of the version of Android NDK you want to use.
+
+Cross-compile by using a dedicated build directory:
+```
+mkdir android_build; cd android_build
+cmake -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \
+      -DANDROID_ABI=arm64-v8a \
+      -DANDROID_PLATFORM=android-21 \
+      ..
+```
+You can find the resulting libarchive.a and libarchive.so files in android_build/libarchive.
+
+To use this .so file inside an Android application, package it into an .aar file using Android Studio:
+
+* Open your project
+* Add an Android Library Module (File -> New -> New Module, then select Android Library)
+* Import the .so file (save it as: module_name/src/main/jniLibs/`compiled ABI`/libarchive.so)
+* Generate the AAR Package with `./gradlew :libarchive-wrapper:assembleRelease`
+
+The resulting file will be found at module_name/build/outputs/aar/libarchive-wrapper-release.aar.
+
 === Build Variables for the Cmake-based build system ===
 
 Here is a list of the cmake variables you are most likely to want to change.
