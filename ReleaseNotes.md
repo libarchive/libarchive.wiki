@@ -1,4 +1,12 @@
-Release notes for past and future libarchive versions.
+# Deprecated Content
+
+You can find latest release notes on GitHub's releases page: https://github.com/libarchive/libarchive/releases
+
+
+***
+
+
+Release notes for past libarchive versions.
 
 Also see [[WishList]] for new feature ideas that would be nice to see
 someday but aren't in the following schedule.
