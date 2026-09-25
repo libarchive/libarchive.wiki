@@ -244,6 +244,8 @@ make test
 The `configure` script and Makefile files are created by using the GNU autotools (autoconf, automake, etc.). On more modern systems, the autoreconf program can be used to regenerate the build system.
 For systems without autoreconf, a shell script called `build/autogen.sh` will run the tools in the correct order to construct all the necessary files.
 
+A common source of errors in these steps are missing requirements on the build system. Please verify that libtool and pkg-config (or pkgconf) next to autoconf and automake are installed. If they are missing, error messages rarely point you into the right direction.
+
 The complete process of getting the source and building it will typically look something like the following:
 
 ```sh
